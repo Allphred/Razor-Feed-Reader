@@ -1,0 +1,110 @@
+@* Vista parcial HIJA. Recibe de su página PADRE un ArticuloVista (modelo). *@
+@model ArticuloVista
+@{
+    var art = Model.Articulo;
+    var panel = $"articulo-{art.Id}";
+    var titulo = $"titulo-{art.Id}";
+    var categoria = Context.Request.Query["Categoria"].ToString();
+    var fuenteId = Context.Request.Query["FuenteId"].ToString();
+    var periodo = Context.Request.Query["Periodo"].ToString();
+    if (string.IsNullOrWhiteSpace(periodo)) periodo = "hoy";
+
+    var imagen = Utilidades.ExtraerImagen(art.Description);
+    var nombreFuente = art.Feed?.Name ?? "Fuente desconocida";
+    var quitarGuardado = Model.EsGuardados || art.IsSaved;
+    var etiquetaGuardado = quitarGuardado
+        ? $"Quitar «{art.Title}» de guardados"
+        : $"Guardar «{art.Title}»";
+}
+<li class="articulo @(Model.EsDestacado ? "articulo-destacado" : "")">
+    <div class="articulo-principal">
+        <div class="articulo-texto">
+            <h3 class="articulo-titulo">
+                <button type="button" id="@titulo" class="titular" aria-expanded="false" aria-controls="@panel"
+                        onclick="toggleArticulo('@panel', this)">@art.Title</button>
+            </h3>
+            <p class="articulo-meta">
+                <span class="fuente">@nombreFuente</span>
+                <span aria-hidden="true">·</span>
+                <span title="@Utilidades.Fecha(art.PublishedDate)">@Utilidades.TiempoRelativo(art.PublishedDate)</span>
+            </p>
+
+            <div class="articulo-pie">
+                <div class="articulo-etiquetas">
+                    @if (!string.IsNullOrWhiteSpace(art.Feed?.Category))
+                    {
+                        <span class="etiqueta">@art.Feed!.Category</span>
+                    }
+                    @if (Model.EsDestacado)
+                    {
+                        <span class="etiqueta etiqueta-destacada">Nota principal</span>
+                    }
+                    @if (art.IsSaved && !Model.EsGuardados)
+                    {
+                        <span class="marca-guardado">Guardado</span>
+                    }
+                </div>
+                <form method="post" class="accion-articulo"
+                      asp-page-handler="@(quitarGuardado ? "Quitar" : "Guardar")"
+                      asp-route-id="@art.Id"
+                      asp-route-Periodo="@(Model.EsGuardados ? null : periodo)"
+                      asp-route-Categoria="@(Model.EsGuardados ? null : categoria)"
+                      asp-route-FuenteId="@(Model.EsGuardados ? null : fuenteId)">
+                    <button type="submit"
+                            class="boton-estrella @(quitarGuardado ? "boton-estrella-activa" : "")"
+                            aria-label="@etiquetaGuardado" title="@etiquetaGuardado">
+                        @(quitarGuardado ? "★" : "☆")
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        @if (imagen is not null)
+        {
+            <button type="button" class="miniatura" aria-label="Abrir resumen de «@art.Title»"
+                    aria-controls="@panel" onclick="toggleArticulo('@panel', document.getElementById('@titulo'))">
+                <img src="@imagen" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()" />
+            </button>
+        }
+    </div>
+
+    <div id="@panel" class="articulo-detalle" hidden>
+        @if (string.IsNullOrWhiteSpace(art.Description))
+        {
+            <p class="sin-descripcion">Este artículo no incluye descripción.</p>
+        }
+        else
+        {
+            <div class="descripcion">@Html.Raw(Utilidades.LimpiarHtml(art.Description))</div>
+        }
+
+        <div class="acciones">
+            <a class="boton" href="@art.Link" target="_blank" rel="noopener noreferrer">Leer artículo completo</a>
+
+            @if (Model.EsGuardados || art.IsSaved)
+            {
+                <form method="post" asp-page-handler="Quitar" asp-route-id="@art.Id"
+                      asp-route-Periodo="@(Model.EsGuardados ? null : periodo)"
+                      asp-route-Categoria="@(Model.EsGuardados ? null : categoria)"
+                      asp-route-FuenteId="@(Model.EsGuardados ? null : fuenteId)">
+                    <button type="submit" class="boton boton-claro">Quitar de la lista</button>
+                </form>
+            }
+            else
+            {
+                <form method="post" asp-page-handler="Guardar" asp-route-id="@art.Id"
+                      asp-route-Periodo="@periodo" asp-route-Categoria="@categoria" asp-route-FuenteId="@fuenteId">
+                    <button type="submit" class="boton boton-claro">Leer más tarde</button>
+                </form>
+            }
+
+            @if (!Model.EsGuardados)
+            {
+                <form method="post" asp-page-handler="Descartar" asp-route-id="@art.Id"
+                      asp-route-Periodo="@periodo" asp-route-Categoria="@categoria" asp-route-FuenteId="@fuenteId">
+                    <button type="submit" class="boton boton-texto">Descartar</button>
+                </form>
+            }
+        </div>
+    </div>
+</li>

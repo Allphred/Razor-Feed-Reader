@@ -1,0 +1,86 @@
+@* Layout: estructura común de todas las páginas (barra superior, contenido, pie). *@
+@{
+    var actual = ViewContext.RouteData.Values["page"]?.ToString() ?? "";
+    string Activo(string prefijo) => actual.StartsWith(prefijo, StringComparison.OrdinalIgnoreCase) ? "activo" : "";
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Distill-Feed</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/svg+xml" href="~/images/logo.svg" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body data-fondo="original">
+    <header class="barra">
+        <div class="barra-interior">
+            <a class="marca" asp-page="/Index">
+                <img src="~/images/logo.svg" alt="" width="32" height="32" />
+                <span class="marca-texto">
+                    <span>Distill-Feed</span>
+                    <small class="marca-lema">Todo lo esencial en un solo sitio</small>
+                </span>
+            </a>
+            <nav class="navegacion" aria-label="Principal">
+                <a class="@Activo("/Index")" asp-page="/Index">Portada</a>
+                <a class="@Activo("/Guardados")" asp-page="/Guardados">Leer más tarde</a>
+                <a class="@Activo("/Fuentes")" asp-page="/Fuentes/Index">Fuentes</a>
+            </nav>
+            <button type="button" class="boton-fondo" data-cambiar-fondo
+                    aria-label="Cambiar fondo" title="Cambiar fondo">
+                <svg viewBox="0 0 16 16" aria-hidden="true">
+                    <path d="m6 3 5 5-5 5" />
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <main class="contenido">
+        @if (TempData["Mensaje"] is string mensaje)
+        {
+            <p class="aviso aviso-ok" role="status">@mensaje</p>
+        }
+        @if (TempData["Error"] is string error)
+        {
+            <p class="aviso aviso-error" role="alert">@error</p>
+        }
+
+        @RenderBody()
+    </main>
+
+    <footer class="pie">
+        <div class="pie-contenido">
+            <div class="pie-identidad">
+                <a class="pie-marca" asp-page="/Index">Distill-Feed</a>
+                <p>Todo lo esencial en un solo sitio.</p>
+            </div>
+
+            <nav class="pie-seccion" aria-label="Enlaces del pie">
+                <h2 class="pie-titulo">Explorar</h2>
+                <a asp-page="/Index">Portada</a>
+                <a asp-page="/Guardados">Leer más tarde</a>
+                <a asp-page="/Fuentes/Index">Fuentes</a>
+            </nav>
+
+            <div class="pie-seccion">
+                <h2 class="pie-titulo">Contacto</h2>
+                <a href="mailto:contacto@distill-feed.example">contacto@distill-feed.example</a>
+                <p>Consultas, sugerencias y comentarios.</p>
+            </div>
+        </div>
+
+        <div class="pie-final">
+            <span>&copy; @DateTime.Now.Year Distill-Feed</span>
+            <span>Hecho por Alfred Paniagua J</span>
+        </div>
+    </footer>
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/backgrounds.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
