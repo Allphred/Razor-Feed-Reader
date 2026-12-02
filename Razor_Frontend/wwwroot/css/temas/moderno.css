@@ -1,0 +1,64 @@
+/* Tema MODERNO: limpio, mucho aire, sans-serif, tarjetas suaves y acento índigo. */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
+:root {
+    --papel: #f7f8fa;
+    --papel-fondo: #f1f3f7;
+    --tinta: #111827;
+    --tinta-suave: #667085;
+    --azul: #4f46e5;
+    --azul-claro: #eef0ff;
+    --ocre: #98a2b3;
+    --linea: #e4e7ec;
+    --error: #b42318;
+    --error-fondo: #fef3f2;
+    --superficie: #ffffff;
+    --campo-bg: #ffffff;
+    --texto-boton: #ffffff;
+    --boton-hover: #3730a3;
+    --radio: 10px;
+    --sombra: 0 1px 2px rgba(16, 24, 40, 0.06), 0 1px 3px rgba(16, 24, 40, 0.08);
+    --panel-contorno: transparent;
+    --titulos: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --texto: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+body { line-height: 1.6; }
+
+.cabecera-fecha { border-bottom: none; font-style: normal; font-size: 0.8rem; }
+.cabecera-titulo { flex-direction: row; justify-content: flex-start; gap: 0.75rem; padding: 0.5rem 0 1rem; flex-wrap: wrap; }
+.cabecera-titulo img { width: 40px; height: 40px; }
+.cabecera-titulo .nombre { font-weight: 800; font-size: 1.6rem; letter-spacing: -0.03em; }
+.cabecera-titulo .lema { font-style: normal; margin-left: auto; font-size: 0.85rem; }
+
+.navegacion { justify-content: flex-start; gap: 0.35rem; padding: 0.4rem 0; border: none; border-bottom: 1px solid var(--linea); padding-bottom: 0.9rem; }
+.navegacion a { font-weight: 600; font-size: 0.92rem; padding: 0.4rem 0.9rem; border: none; border-radius: 999px; color: var(--tinta-suave); }
+.navegacion a:hover { background: var(--papel-fondo); color: var(--tinta); }
+.navegacion a.activo { background: var(--azul-claro); color: var(--azul); }
+
+.portada { text-align: left; padding: 1.5rem 0 1rem; }
+.portada h1 { font-weight: 800; letter-spacing: -0.03em; }
+.bajada { margin: 0; font-style: normal; }
+
+.filtros { border: none; padding: 0 0 1rem; }
+input, select { border-color: var(--linea); padding: 0.55rem 0.75rem; }
+input:focus, select:focus { border-color: var(--azul); outline: 3px solid var(--azul-claro); }
+label { font-weight: 600; font-size: 0.85rem; color: var(--tinta-suave); }
+
+.boton { font-weight: 600; padding: 0.5rem 1rem; }
+.boton-texto { text-decoration: none; }
+
+.titulares { display: flex; flex-direction: column; gap: 0.75rem; }
+.articulo { background: #fff; border: 1px solid var(--linea); border-radius: 14px; box-shadow: var(--sombra); padding: 1rem 1.2rem; }
+.articulo-numero { font-weight: 600; color: var(--ocre); font-size: 0.9rem; flex-basis: 1.6rem; }
+.titular { font-weight: 600; font-size: 1.05rem; letter-spacing: -0.01em; }
+.articulo-meta { font-style: normal; font-size: 0.8rem; }
+.articulo-detalle { border-left: none; border-radius: 10px; background: var(--papel); }
+
+.panel { border: 1px solid var(--linea); border-radius: 14px; outline: none; }
+.tabla th { font-family: var(--texto); font-size: 0.8rem; color: var(--tinta-suave); border-bottom: 1px solid var(--linea); }
+.tabla td { border-bottom: 1px solid var(--linea); }
+.aviso { border-left: none; border-radius: 10px; }
+
+.pie { border-top: 1px solid var(--linea); }
+.pie-marca { font-weight: 800; font-size: 1rem; }

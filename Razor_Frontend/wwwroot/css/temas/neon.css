@@ -1,0 +1,85 @@
+/* Tema NEÓN: noche sintética, morado profundo, magenta y cian con brillo. */
+@import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Exo+2:ital,wght@0,400;0,600;1,400&display=swap");
+
+:root {
+    --papel: #130a2b;
+    --papel-fondo: #231247;
+    --tinta: #efe9ff;
+    --tinta-suave: #a99bd1;
+    --azul: #ff3cac;
+    --azul-claro: #2b1760;
+    --ocre: #2de2e6;
+    --linea: #4a2f8f;
+    --error: #ff8a8a;
+    --error-fondo: #3a0f2b;
+    --superficie: rgba(35, 18, 71, 0.75);
+    --campo-bg: #1a0e3a;
+    --texto-boton: #130a2b;
+    --boton-hover: #2de2e6;
+    --radio: 8px;
+    --sombra: 0 0 18px rgba(255, 60, 172, 0.25);
+    --panel-contorno: transparent;
+    --titulos: "Orbitron", "Eurostile", system-ui, sans-serif;
+    --texto: "Exo 2", system-ui, sans-serif;
+}
+
+body {
+    background:
+        radial-gradient(ellipse at 50% -10%, #4b1a8f 0, transparent 55%),
+        linear-gradient(to bottom, #130a2b 0%, #1d0f45 60%, #2a0f4d 100%);
+    background-attachment: fixed;
+}
+
+a { color: var(--ocre); }
+a:hover { color: var(--azul); }
+:focus-visible { outline-color: var(--ocre); }
+
+.cabecera-fecha { border-bottom: 1px solid var(--linea); font-style: normal; }
+.cabecera-titulo img { filter: drop-shadow(0 0 8px #ff3cac) brightness(2.2); }
+.cabecera-titulo .nombre {
+    font-weight: 800; font-size: clamp(2rem, 7vw, 3.8rem); text-transform: uppercase; letter-spacing: 0.04em;
+    background: linear-gradient(to bottom, #fff 20%, #ff3cac 55%, #7a2cff 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 0 14px rgba(255, 60, 172, 0.55));
+}
+.cabecera-titulo .lema { font-style: normal; color: var(--ocre); letter-spacing: 0.08em; }
+
+.navegacion { border: none; border-top: 1px solid var(--ocre); border-bottom: 1px solid var(--azul); box-shadow: 0 0 12px rgba(45, 226, 230, 0.2); }
+.navegacion a { font-weight: 600; font-size: 0.9rem; letter-spacing: 0.1em; color: var(--tinta); }
+.navegacion a:hover { color: var(--ocre); border-bottom-color: var(--ocre); text-shadow: 0 0 10px var(--ocre); }
+.navegacion a.activo { color: var(--azul); border-bottom-color: var(--azul); text-shadow: 0 0 10px var(--azul); }
+
+.portada h1 { font-weight: 800; letter-spacing: 0.03em; text-shadow: 0 0 16px rgba(45, 226, 230, 0.5); }
+.bajada { font-style: normal; }
+
+.filtros { border-color: var(--linea); }
+input, select { border-color: var(--linea); color: var(--tinta); }
+input:focus, select:focus { border-color: var(--ocre); box-shadow: 0 0 10px rgba(45, 226, 230, 0.45); outline: none; }
+.boton { font-weight: 600; background: linear-gradient(135deg, #ff3cac, #7a2cff); border: none; color: #fff; box-shadow: 0 0 14px rgba(255, 60, 172, 0.45); }
+.boton:hover { background: var(--ocre); color: var(--texto-boton); box-shadow: 0 0 18px rgba(45, 226, 230, 0.6); }
+.boton-claro { background: transparent; color: var(--ocre); border: 1px solid var(--ocre); box-shadow: none; }
+.boton-claro:hover { color: var(--texto-boton); }
+.boton-texto { background: transparent; color: var(--ocre); box-shadow: none; }
+.boton-texto:hover { background: transparent; color: var(--azul); box-shadow: none; }
+.boton-peligro { color: var(--error); }
+
+.titulares { display: flex; flex-direction: column; gap: 0.8rem; }
+.articulo { background: var(--superficie); border: 1px solid var(--linea); border-radius: 12px; padding: 1rem 1.2rem; box-shadow: var(--sombra); }
+.articulo:hover { border-color: var(--azul); }
+.articulo-numero { color: var(--ocre); text-shadow: 0 0 8px var(--ocre); }
+.titular { font-size: 1.05rem; letter-spacing: 0.02em; color: var(--tinta); }
+.titular:hover { color: var(--ocre); text-decoration: none; text-shadow: 0 0 10px rgba(45, 226, 230, 0.6); }
+.articulo-meta { font-style: normal; }
+.marca-guardado { color: var(--azul); text-shadow: 0 0 8px var(--azul); }
+.articulo-detalle { border-left-color: var(--azul); background: rgba(19, 10, 43, 0.6); border-radius: 8px; }
+
+.panel { border: 1px solid var(--linea); outline: none; backdrop-filter: blur(4px); }
+.panel h2 { letter-spacing: 0.04em; }
+.tabla th { border-bottom: 1px solid var(--azul); }
+.tabla td { border-bottom: 1px solid var(--linea); }
+.aviso { border-left-color: var(--ocre); }
+.aviso-error { border-left-color: var(--azul); }
+
+.pie { border-top: 1px solid var(--azul); box-shadow: 0 -6px 18px rgba(255, 60, 172, 0.12); }
+.pie-marca { font-weight: 800; letter-spacing: 0.08em; color: var(--azul); text-shadow: 0 0 10px var(--azul); }
+.pie code { color: var(--ocre); }

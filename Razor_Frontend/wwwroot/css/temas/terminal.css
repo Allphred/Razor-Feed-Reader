@@ -1,0 +1,84 @@
+/* Tema TERMINAL: pantalla CRT verde sobre negro, monoespaciada, con líneas de barrido. */
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&display=swap");
+
+:root {
+    --papel: #050a06;
+    --papel-fondo: #0c160d;
+    --tinta: #b6f5c1;
+    --tinta-suave: #6fae7b;
+    --azul: #39ff6a;
+    --azul-claro: #0f2a15;
+    --ocre: #ffb000;
+    --linea: #1f4a2a;
+    --error: #ff6b6b;
+    --error-fondo: #2a0d0d;
+    --superficie: #08120a;
+    --campo-bg: #050a06;
+    --texto-boton: #031005;
+    --boton-hover: #ffb000;
+    --radio: 0;
+    --sombra: 0 0 12px rgba(57, 255, 106, 0.25);
+    --panel-contorno: transparent;
+    --titulos: "IBM Plex Mono", "Courier New", monospace;
+    --texto: "IBM Plex Mono", "Courier New", monospace;
+}
+
+body { font-size: 0.95rem; line-height: 1.65; text-shadow: 0 0 4px rgba(57, 255, 106, 0.25); }
+body::after { content: ""; position: fixed; inset: 0; pointer-events: none; background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0) 0 2px, rgba(0, 0, 0, 0.18) 3px); z-index: 10; }
+a { color: var(--azul); }
+::selection { background: var(--azul); color: var(--papel); }
+img { filter: grayscale(1) sepia(1) hue-rotate(70deg) saturate(2); }
+
+.cabecera-fecha { border-bottom: 1px dashed var(--linea); font-style: normal; color: var(--tinta-suave); }
+.cabecera-titulo { align-items: flex-start; padding: 1.2rem 0 1rem; }
+.cabecera-titulo img { width: 40px; height: 40px; }
+.cabecera-titulo .nombre { font-weight: 600; font-size: clamp(1.6rem, 5vw, 2.6rem); color: var(--azul); letter-spacing: -0.02em; text-shadow: 0 0 10px rgba(57, 255, 106, 0.6); }
+.cabecera-titulo .nombre::before { content: "$ "; color: var(--ocre); }
+.cabecera-titulo .nombre::after { content: "_"; margin-left: 0.1em; animation: parpadeo 1.1s steps(1) infinite; }
+.cabecera-titulo .lema { font-style: normal; color: var(--tinta-suave); }
+.cabecera-titulo .lema::before { content: "# "; }
+
+.navegacion { justify-content: flex-start; border: none; border-top: 1px dashed var(--linea); border-bottom: 1px dashed var(--linea); gap: 0.4rem 1.6rem; }
+.navegacion a { font-weight: 400; font-size: 0.95rem; color: var(--tinta); border: none; }
+.navegacion a::before { content: "[ "; color: var(--tinta-suave); }
+.navegacion a::after { content: " ]"; color: var(--tinta-suave); }
+.navegacion a:hover, .navegacion a.activo { color: var(--azul); background: var(--azul-claro); }
+
+.portada { text-align: left; }
+.portada h1 { font-size: clamp(1.2rem, 3vw, 1.7rem); font-weight: 600; color: var(--azul); }
+.portada h1::before { content: "> "; color: var(--ocre); }
+.bajada { margin: 0; font-style: normal; }
+
+.filtros { border-color: var(--linea); border-style: dashed; }
+input, select { border-color: var(--linea); color: var(--azul); }
+input:focus, select:focus { border-color: var(--azul); box-shadow: 0 0 8px rgba(57, 255, 106, 0.4); outline: none; }
+.boton { font-weight: 600; border-color: var(--azul); }
+.boton:hover { border-color: var(--ocre); }
+.boton-claro { color: var(--azul); }
+.boton-claro:hover { color: var(--texto-boton); }
+.boton-peligro { color: var(--error); }
+
+.articulo { border-bottom: 1px dashed var(--linea); }
+.articulo-numero { font-family: var(--texto); color: var(--ocre); }
+.titular { font-weight: 600; font-size: 1.05rem; color: var(--tinta); }
+.titular:hover { color: var(--azul); text-decoration: none; background: var(--azul-claro); }
+.articulo-meta { font-style: normal; font-size: 0.8rem; }
+.articulo-meta span + span { border-left-style: dashed; }
+.articulo-detalle { border-left: 2px solid var(--azul); background: var(--superficie); }
+
+.panel { border: 1px solid var(--linea); outline: none; }
+.panel h2 { font-size: 1.1rem; color: var(--azul); }
+.panel h2::before { content: "## "; color: var(--ocre); }
+.tabla th { border-bottom: 1px solid var(--azul); font-family: var(--texto); }
+.tabla td { border-bottom: 1px dashed var(--linea); }
+.aviso { border-left-color: var(--azul); }
+.aviso::before { content: "[ok] "; font-weight: 600; }
+.aviso-error::before { content: "[error] "; }
+.vacio h2 { color: var(--azul); }
+
+.pie { border-top: 1px dashed var(--linea); }
+.pie-marca { font-size: 1rem; color: var(--azul); }
+.pie code { color: var(--ocre); }
+
+@keyframes parpadeo { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .cabecera-titulo .nombre::after { animation: none; } }

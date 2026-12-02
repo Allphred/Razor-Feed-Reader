@@ -1,0 +1,79 @@
+/* Tema CREATIVO: editorial lúdico, serif expresiva, colores de rotulador y sombras desplazadas. */
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,900;1,9..144,500&family=DM+Sans:wght@400;500;700&display=swap");
+
+:root {
+    --papel: #fff6e5;
+    --papel-fondo: #ffe9c2;
+    --tinta: #2a1f3d;
+    --tinta-suave: #675a7e;
+    --azul: #6c3df0;
+    --azul-claro: #e6dcff;
+    --ocre: #ff6b6b;
+    --linea: #2a1f3d;
+    --error: #b4232c;
+    --error-fondo: #ffd9d6;
+    --superficie: #ffffff;
+    --campo-bg: #ffffff;
+    --texto-boton: #fff6e5;
+    --boton-hover: #ff6b6b;
+    --radio: 14px;
+    --sombra: 5px 5px 0 var(--tinta);
+    --panel-contorno: transparent;
+    --titulos: "Fraunces", Georgia, serif;
+    --texto: "DM Sans", system-ui, sans-serif;
+}
+
+body {
+    background:
+        radial-gradient(circle at 8% 12%, #ffd6e7 0 90px, transparent 91px),
+        radial-gradient(circle at 94% 30%, #cfeee6 0 130px, transparent 131px),
+        radial-gradient(circle at 12% 88%, #d9e4ff 0 110px, transparent 111px),
+        var(--papel);
+    background-attachment: fixed;
+}
+
+.cabecera-fecha { border-bottom: 2px solid var(--tinta); font-style: normal; }
+.cabecera-titulo { padding: 1.4rem 0 1.2rem; }
+.cabecera-titulo img { transform: rotate(-8deg); }
+.cabecera-titulo .nombre { font-weight: 900; font-style: italic; transform: rotate(-2deg); text-shadow: 4px 4px 0 #ffb8d2; }
+.cabecera-titulo .lema { font-style: normal; font-weight: 500; background: #cfeee6; border: 2px solid var(--tinta); padding: 0 0.8rem; border-radius: 999px; margin-top: 0.4rem; transform: rotate(1deg); }
+
+.navegacion { border: none; gap: 0.7rem; padding: 0.3rem 0 0.8rem; }
+.navegacion a { border: 2px solid var(--tinta); border-radius: 999px; padding: 0.25rem 1.1rem; background: #fff; box-shadow: 3px 3px 0 var(--tinta); font-family: var(--texto); font-weight: 700; }
+.navegacion a:nth-child(1) { background: #ffd6e7; }
+.navegacion a:nth-child(2) { background: #cfeee6; }
+.navegacion a:nth-child(3) { background: #d9e4ff; }
+.navegacion a:hover { transform: translate(-1px, -1px) rotate(-1.5deg); box-shadow: 4px 4px 0 var(--tinta); color: var(--tinta); border-bottom-color: var(--tinta); }
+.navegacion a.activo { background: var(--azul); color: #fff; border-bottom-color: var(--tinta); }
+
+.portada h1 { font-weight: 900; }
+.bajada { font-style: normal; font-weight: 500; }
+
+.filtros { border: 2px solid var(--tinta); border-radius: 18px; background: #fff; padding: 1rem 1.1rem; box-shadow: var(--sombra); }
+input, select { border: 2px solid var(--tinta); }
+.boton { border: 2px solid var(--tinta); font-weight: 700; box-shadow: 3px 3px 0 var(--tinta); }
+.boton:hover { color: var(--tinta); transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--tinta); }
+.boton-claro { background: #fff; color: var(--tinta); }
+.boton-texto { box-shadow: none; border-color: transparent; }
+.boton-texto:hover { box-shadow: none; transform: none; color: var(--ocre); }
+
+.titulares { display: flex; flex-direction: column; gap: 1.1rem; margin-top: 1.2rem; }
+.articulo { border: 2px solid var(--tinta); border-radius: 18px; padding: 1rem 1.3rem 1rem 1rem; box-shadow: var(--sombra); background: #fff; }
+.articulo:nth-child(3n+1) { background: #fff0f5; }
+.articulo:nth-child(3n+2) { background: #effaf6; }
+.articulo:nth-child(3n) { background: #f0f4ff; }
+.articulo-numero { flex: 0 0 2.2rem; height: 2.2rem; display: grid; place-items: center; padding: 0; border-radius: 50%; background: var(--tinta); color: var(--papel); font-size: 0.95rem; }
+.titular { font-weight: 900; font-size: 1.3rem; }
+.titular:hover { color: var(--azul); }
+.articulo-meta { font-style: normal; font-weight: 500; }
+.marca-guardado { background: #ffd23f; color: var(--tinta); padding: 0 0.5rem; border-radius: 999px; border: 2px solid var(--tinta); }
+.articulo-detalle { border: 2px dashed var(--tinta); border-radius: 14px; background: #fff; }
+
+.panel { border: 2px solid var(--tinta); border-radius: 20px; }
+.tabla th { border-bottom: 2px solid var(--tinta); }
+.tabla td { border-bottom: 1px dashed var(--tinta-suave); }
+.aviso { border: 2px solid var(--tinta); border-radius: 14px; box-shadow: 3px 3px 0 var(--tinta); }
+.vacio { background: #fff; border: 2px dashed var(--tinta); border-radius: 20px; }
+
+.pie { border-top: 2px solid var(--tinta); }
+.pie-marca { font-style: italic; }
