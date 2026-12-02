@@ -1,0 +1,95 @@
+@page
+@model RssAgregator.Web.Pages.Fuentes.IndexModel
+@{
+    ViewData["Title"] = "Fuentes";
+}
+
+<section class="portada">
+    <h1>Fuentes RSS</h1>
+    <p class="bajada">Agregue, actualice, edite o elimine los sitios de los que recibe noticias.</p>
+</section>
+
+<section class="panel">
+    <h2>Agregar una fuente</h2>
+
+    <form method="post" asp-page-handler="Crear" class="formulario">
+        <div asp-validation-summary="ModelOnly" class="aviso aviso-error"></div>
+
+        <div class="campo">
+            <label asp-for="NuevaFuente.Name"></label>
+            <input asp-for="NuevaFuente.Name" placeholder="Ej.: Hacker News" />
+            <span asp-validation-for="NuevaFuente.Name" class="error-campo"></span>
+        </div>
+        <div class="campo campo-ancho">
+            <label asp-for="NuevaFuente.Url"></label>
+            <input asp-for="NuevaFuente.Url" placeholder="https://sitio.com/rss" />
+            <span asp-validation-for="NuevaFuente.Url" class="error-campo"></span>
+        </div>
+        <div class="campo">
+            <label asp-for="NuevaFuente.Category"></label>
+            <input asp-for="NuevaFuente.Category" list="categorias" placeholder="Ej.: Tecnología" autocomplete="off" />
+            <datalist id="categorias">
+                @foreach (var categoria in Model.Categorias)
+                {
+                    <option value="@categoria"></option>
+                }
+            </datalist>
+            <span asp-validation-for="NuevaFuente.Category" class="error-campo"></span>
+        </div>
+        <div class="campo campo-botones">
+            <button type="submit" class="boton">Agregar fuente</button>
+        </div>
+    </form>
+</section>
+
+<section class="panel">
+    <div class="panel-cabecera">
+        <h2>Fuentes registradas (@Model.Fuentes.Count)</h2>
+        @if (Model.Fuentes.Any())
+        {
+            <form method="post" asp-page-handler="RefrescarTodas">
+                <button type="submit" class="boton boton-claro">Actualizar todas</button>
+            </form>
+        }
+    </div>
+
+    @if (!Model.Fuentes.Any())
+    {
+        <p class="sin-descripcion">Todavía no hay fuentes. Use el formulario de arriba para agregar la primera.</p>
+    }
+    else
+    {
+        <div class="tabla-envoltorio">
+            <table class="tabla">
+                <thead>
+                    <tr>
+                        <th scope="col">Nombre</th>
+                        <th scope="col">Categoría</th>
+                        <th scope="col">Dirección del RSS</th>
+                        <th scope="col">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var fuente in Model.Fuentes)
+                    {
+                        <tr>
+                            <td>@fuente.Name</td>
+                            <td>@fuente.Category</td>
+                            <td class="celda-url"><a href="@fuente.Url" target="_blank" rel="noopener noreferrer">@fuente.Url</a></td>
+                            <td class="celda-acciones">
+                                <form method="post" asp-page-handler="Refrescar" asp-route-id="@fuente.Id">
+                                    <button type="submit" class="boton boton-claro">Actualizar</button>
+                                </form>
+                                <a class="boton boton-claro" asp-page="Editar" asp-route-id="@fuente.Id">Editar</a>
+                                <form method="post" asp-page-handler="Eliminar" asp-route-id="@fuente.Id"
+                                      onsubmit="return confirmarAccion('¿Eliminar «@fuente.Name» y todos sus artículos?')">
+                                    <button type="submit" class="boton boton-texto boton-peligro">Eliminar</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>

@@ -1,0 +1,36 @@
+@page "{id:int}"
+@model RssAgregator.Web.Pages.Fuentes.EditarModel
+@{
+    ViewData["Title"] = "Editar fuente";
+}
+
+<section class="portada">
+    <h1>Editar fuente</h1>
+    <p class="bajada">Cambie el nombre, la dirección o la categoría de la fuente.</p>
+</section>
+
+<section class="panel panel-estrecho">
+    <form method="post" class="formulario formulario-columna">
+        <div asp-validation-summary="ModelOnly" class="aviso aviso-error"></div>
+
+        <div class="campo">
+            <label asp-for="Fuente.Name"></label>
+            <input asp-for="Fuente.Name" />
+            <span asp-validation-for="Fuente.Name" class="error-campo"></span>
+        </div>
+        <div class="campo">
+            <label asp-for="Fuente.Url"></label>
+            <input asp-for="Fuente.Url" />
+            <span asp-validation-for="Fuente.Url" class="error-campo"></span>
+        </div>
+        <div class="campo">
+            <label asp-for="Fuente.Category"></label>
+            <input asp-for="Fuente.Category" />
+            <span asp-validation-for="Fuente.Category" class="error-campo"></span>
+        </div>
+        <div class="campo campo-botones">
+            <button type="submit" class="boton">Guardar cambios</button>
+            <a class="boton boton-texto" asp-page="Index">Cancelar</a>
+        </div>
+    </form>
+</section>
