@@ -1,0 +1,28 @@
+@page
+@model GuardadosModel
+@{
+    ViewData["Title"] = "Leer más tarde";
+}
+
+<section class="portada">
+    <h1>Leer más tarde</h1>
+    <p class="bajada">Los artículos que guardó para leer con calma.</p>
+</section>
+
+@if (!Model.Articulos.Any())
+{
+    <section class="vacio">
+        <h2>Su lista está vacía</h2>
+        <p>Abra un titular en la portada y use «Leer más tarde» para guardarlo aquí.</p>
+        <a class="boton" asp-page="/Index">Ir a la portada</a>
+    </section>
+}
+else
+{
+    <ol class="titulares">
+        @for (var i = 0; i < Model.Articulos.Count; i++)
+        {
+            <partial name="_Articulo" model="@(new ArticuloVista(Model.Articulos[i], i + 1, true))" />
+        }
+    </ol>
+}

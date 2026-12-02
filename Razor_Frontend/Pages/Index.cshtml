@@ -1,0 +1,94 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Portada";
+    var hoy = DateTime.Now.ToString("dddd d 'de' MMMM", new System.Globalization.CultureInfo("es-DO"));
+}
+
+<section class="portada">
+    <p class="portada-fecha">@hoy</p>
+    <h1>Su portada</h1>
+    <p class="bajada">
+        @Model.Articulos.Count titular@(Model.Articulos.Count == 1 ? "" : "es") por leer,
+        de @Model.Fuentes.Count fuente@(Model.Fuentes.Count == 1 ? "" : "s").
+        Toque un titular para abrir su resumen.
+    </p>
+</section>
+
+@if (Model.Fuentes.Any())
+{
+    <div class="barra-filtros">
+        <div class="herramientas">
+            <form method="get" class="selector-filtro selector-periodo">
+                <input type="hidden" name="Categoria" value="@Model.Categoria" />
+                <input type="hidden" name="FuenteId" value="@Model.FuenteId" />
+                <select name="Periodo" aria-label="Filtrar por fecha" onchange="this.form.submit()">
+                    <option value="hoy" selected="@(Model.Periodo == "hoy")">Hoy</option>
+                    <option value="ayer" selected="@(Model.Periodo == "ayer")">Ayer</option>
+                    <option value="semana" selected="@(Model.Periodo == "semana")">Esta semana</option>
+                </select>
+            </form>
+
+            <form method="get" class="selector-filtro selector-categoria">
+                <input type="hidden" name="Periodo" value="@Model.Periodo" />
+                <input type="hidden" name="FuenteId" value="@Model.FuenteId" />
+                <select name="Categoria" aria-label="Filtrar por categoría" onchange="this.form.submit()">
+                    <option value="" selected="@(string.IsNullOrEmpty(Model.Categoria))">Todas las categorías</option>
+                    @foreach (var categoria in Model.Categorias)
+                    {
+                        <option value="@categoria" selected="@(categoria == Model.Categoria)">@categoria</option>
+                    }
+                </select>
+            </form>
+
+            <form method="get" class="selector-filtro selector-fuente">
+                <input type="hidden" name="Periodo" value="@Model.Periodo" />
+                <input type="hidden" name="Categoria" value="@Model.Categoria" />
+                <select name="FuenteId" aria-label="Filtrar por fuente" onchange="this.form.submit()">
+                    <option value="" selected="@(Model.FuenteId is null)">Todas las fuentes</option>
+                    @foreach (var fuente in Model.Fuentes)
+                    {
+                        <option value="@fuente.Id" selected="@(fuente.Id == Model.FuenteId)">@fuente.Name</option>
+                    }
+                </select>
+            </form>
+
+            <input id="buscador" class="campo-busqueda" type="search" placeholder="Buscar"
+                   aria-label="Buscar en estos titulares" onkeyup="filtrarTitulares()" autocomplete="off" />
+
+            <form method="post" asp-page-handler="RefrescarTodas" asp-route-Periodo="@Model.Periodo"
+                  asp-route-Categoria="@Model.Categoria" asp-route-FuenteId="@Model.FuenteId">
+                <button type="submit" class="boton boton-claro">Actualizar noticias</button>
+            </form>
+        </div>
+    </div>
+}
+
+@if (!Model.Fuentes.Any())
+{
+    <section class="vacio">
+        <h2>Aún no hay fuentes</h2>
+        <p>Agregue su primera fuente RSS para empezar a recibir noticias.</p>
+        <a class="boton" asp-page="/Fuentes/Index">Agregar una fuente</a>
+    </section>
+}
+else if (!Model.Articulos.Any())
+{
+    <section class="vacio">
+        <h2>No hay artículos para este período</h2>
+        <p>Pruebe otra fecha, cambie los filtros o actualice sus fuentes.</p>
+        <a class="boton" asp-page="/Fuentes/Index">Administrar fuentes</a>
+    </section>
+}
+else
+{
+    <ol class="titulares" id="listaTitulares">
+        @for (var i = 0; i < Model.Articulos.Count; i++)
+        {
+            <partial name="_Articulo"
+                     model="@(new ArticuloVista(Model.Articulos[i], i + 1, false, Model.Destacado?.Id == Model.Articulos[i].Id))" />
+        }
+    </ol>
+}
+
+<p id="sinResultados" class="vacio-busqueda" hidden>Ningún titular coincide con su búsqueda.</p>
