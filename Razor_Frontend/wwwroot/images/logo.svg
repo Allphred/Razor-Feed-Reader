@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Distill-Feed">
+  <circle cx="32" cy="32" r="29" fill="none" stroke="#178a3a" stroke-width="2"/>
+  <circle cx="32" cy="32" r="25" fill="none" stroke="#178a3a" stroke-width="0.8" stroke-dasharray="1.5 2.5"/>
+  <circle cx="22" cy="42" r="4" fill="#178a3a"/>
+  <path d="M18 29a15 15 0 0 1 15 15" fill="none" stroke="#178a3a" stroke-width="4" stroke-linecap="round"/>
+  <path d="M18 18a26 26 0 0 1 26 26" fill="none" stroke="#178a3a" stroke-width="4" stroke-linecap="round"/>
+</svg>
